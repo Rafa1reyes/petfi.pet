@@ -8087,7 +8087,7 @@
     }
 
     // ======================= SUPPORT, LEGAL & SAFETY =======================
-    const APP_VERSION = '1.33.6';
+    const APP_VERSION = '1.33.7';
     const SUPPORT_EMAIL = 'support@petfi.pet'; // forwards to the team inbox
     const LEGAL_UPDATED = 'October 5, 2026';
     // Minimum age for EVERY Petfi account, Pet or Owner. This is the one place
@@ -16387,8 +16387,8 @@ q('✨ Can I just ask a question?', 'Yes. Tap the <b>🔍</b> at the top of the 
         : 'Account created. One more step: verify your ID.');
       track('account_created', pendingFinish);
       // The optional PIN from the sign-up form. They were offered one here, so the
-      // "Want a login PIN?" sheet does not ask again; a PIN the server turns down
-      // (too easy to guess) never blocks the new account.
+      // "Want a login PIN?" sheet does not ask again; a PIN that could not be saved
+      // never blocks the new account.
       state.pinOffered = true; saveState({ bg: true });
       const pinBox = document.getElementById('acct-pin'); if (pinBox) pinBox.value = '';
       if (newPin) {
@@ -16397,9 +16397,7 @@ q('✨ Can I just ask a question?', 'Yes. Tap the <b>🔍</b> at the top of the 
         if (!pinErr) { rememberLogin(true); track('pin_set', 'signup'); setTimeout(() => toast('🔢 Your login PIN is on'), 2500); }
         else {
           // Told in its own sheet once the welcome tour is closed (tourDone), so it can't be missed
-          pinNotice = /pin_weak/.test(String(pinErr.message || ''))
-            ? 'The PIN you picked was too easy to guess (like 1234, a date, or one number repeated), so it was not saved.'
-            : 'Your PIN could not be saved right now.';
+          pinNotice = 'Your PIN could not be saved right now.';
           if ((TOUR_DONE || !appActive()) && !document.body.classList.contains('sheet-open')) pinNoticeShow(); // else the tour is coming
         }
       }
@@ -16636,7 +16634,7 @@ q('✨ Can I just ask a question?', 'Yes. Tap the <b>🔍</b> at the top of the 
       openSheet('🔢 Set your PIN',
         '<label for="sp-pin">New PIN</label>' + pinInput('sp-pin') +
         '<label for="sp-pin2">Type the PIN again</label>' + pinInput('sp-pin2', ' onkeydown="if(event.key===\'Enter\')saveLoginPin()"') +
-        '<p class="sub" style="font-size:0.8rem;">Pick 4 to 8 digits. Skip birthdays, years, repeats and runs like 1234, and don\'t reuse your bank card PIN.</p>' +
+        '<p class="sub" style="font-size:0.8rem;">Pick any 4 to 8 digits you like.</p>' +
         '<p id="sp-err" style="color:#d33;font-weight:600;font-size:0.9rem;display:none;"></p>' +
         '<button class="btn" id="sp-btn" onclick="saveLoginPin()">Save PIN</button>' +
         '<button class="btn secondary" onclick="closeSheet()">Cancel</button>');
@@ -16657,8 +16655,7 @@ q('✨ Can I just ask a question?', 'Yes. Tap the <b>🔍</b> at the top of the 
       catch (e) { return fail('No connection right now — try again.'); }
       if (error) {
         const m = String(error.message || '');
-        return fail(/pin_weak/.test(m) ? 'That PIN is too easy to guess. Avoid dates, repeats and straight runs.'
-          : /pin_format/.test(m) ? 'Your PIN needs 4 to 8 digits.'
+        return fail(/pin_format/.test(m) ? 'Your PIN needs 4 to 8 digits.'
           : /fetch|network/i.test(m) ? 'No connection right now — try again.'
           : 'Couldn\'t save your PIN right now. Try again in a minute.');
       }
