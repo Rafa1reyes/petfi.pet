@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How store links work — Petfi</title>
+<meta name="description" content="Where Petfi links to pet stores like Chewy, Amazon, Petco and PetSmart, how paid links are labeled, and where store links never appear.">
+<meta name="theme-color" content="#ff7a59">
+<link rel="canonical" href="https://petfi.org/store-links.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Petfi">
+<meta property="og:title" content="How store links work — Petfi">
+<meta property="og:description" content="Where Petfi links to pet stores like Chewy, Amazon, Petco and PetSmart, how paid links are labeled, and where store links never appear.">
+<meta property="og:url" content="https://petfi.org/store-links.html">
+<meta property="og:image" content="https://petfi.pet/brand/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="brand/favicon-32.png">
+<link rel="apple-touch-icon" href="brand/apple-touch-180.png">
+<style>
+  :root{
+    --bg:#fff8f4; --card:#ffffff; --cream:#fff1ec; --line:#f0e6e0;
+    --brand:#c8401f; --brand-dark:#a8351a; /* WCAG AA: #c8401f = 4.99:1 with white, 4.75:1 on --bg */
+    --ink:#2d2a32; --dim:#6b6772;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:820px;margin:0 auto;padding:0 24px}
+  a{color:var(--brand)}
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,248,244,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;flex-wrap:wrap;padding:8px 0}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:21px;color:var(--brand);text-decoration:none;letter-spacing:-.5px}
+  .logo span{color:var(--ink)}
+  .btn{display:inline-block;background:var(--brand);color:#fff;font-weight:800;padding:10px 20px;border-radius:999px;text-decoration:none;font-size:15px;box-shadow:0 6px 18px rgba(255,122,89,.35)}
+  .btn:hover{background:var(--brand-dark)}
+  .doc{padding:44px 0 30px}
+  .kicker{display:inline-block;background:var(--cream);color:var(--brand-dark);font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:18px;border:1px solid #f6d9cd}
+  h1{font-size:40px;line-height:1.1;font-weight:900;letter-spacing:-.02em}
+  .lede{font-size:18px;color:var(--dim);margin-top:14px;max-width:660px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 26px;margin-top:26px}
+  .card.tldr{background:var(--cream);border-color:#f6d9cd}
+  h2{font-size:23px;font-weight:900;letter-spacing:-.01em;margin:34px 0 10px}
+  .card h2:first-child{margin-top:0}
+  h3{font-size:19px;font-weight:900;letter-spacing:-.01em;margin:0 0 6px}
+  p{margin:10px 0;font-size:16px}
+  ul{margin:10px 0 10px 22px}
+  li{margin:7px 0;font-size:16px}
+  .spot{display:grid;grid-template-columns:280px 1fr;gap:26px;align-items:center}
+  .spot img{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line);box-shadow:0 10px 26px rgba(45,42,50,.10)}
+  .step{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-dark);margin-bottom:6px}
+  .where{color:var(--dim);font-size:14.5px;margin-top:12px}
+  table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15.5px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+  .paid{display:inline-block;background:var(--cream);color:var(--brand-dark);border:1px solid #f6d9cd;border-radius:999px;font-size:12.5px;font-weight:800;padding:2px 10px;white-space:nowrap}
+  .plain{color:var(--dim);font-size:14.5px;white-space:nowrap}
+  .lu{color:var(--dim);font-size:14.5px;border-top:1px solid var(--line);margin-top:26px;padding-top:16px}
+  footer{border-top:1px solid var(--line);padding:32px 0 46px;font-size:13.5px;color:#7d7067;margin-top:34px}
+  .f-in{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .f-links{display:flex;gap:16px;flex-wrap:wrap}
+  .f-links a{color:var(--brand);text-decoration:none;font-weight:700}
+  .tm{margin-top:14px;font-size:12.5px}
+  @media(max-width:680px){
+    .spot{grid-template-columns:1fr;gap:18px}
+    .spot img{max-width:320px;margin:0 auto}
+  }
+  @media(max-width:560px){
+    h1{font-size:31px}
+    h2{font-size:20px}
+    .lede{font-size:16.5px}
+    .wrap{padding:0 18px}
+    .card{padding:22px 18px;border-radius:16px}
+    .doc{padding:30px 0 20px}
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap nav-in">
+  <a class="logo" href="./">🐾 Pet<span>fi</span></a>
+  <a class="btn" href="app/">Open Petfi</a>
+</div></nav>
+
+<main class="doc"><div class="wrap">
+  <span class="kicker">Shopping</span>
+  <h1>How store links work in Petfi</h1>
+  <p class="lede">Petfi is a free app for pets and the people who love them. When your pet needs more food, a refill or a vet's opinion, Petfi hands you straight to the stores pet owners already use. This page shows every place that happens, and how we label a link that pays us.</p>
+
+  <div class="card tldr">
+    <h2>The short version</h2>
+    <ul>
+      <li>A store link shows up only while you are already doing that job: reordering a supply, refilling a medicine, looking for a vet, or searching for a product.</li>
+      <li>A link that pays Petfi says <span class="paid">Paid link</span> on its row, and the screen says so again underneath. You pay the same price either way.</li>
+      <li>Stores are listed in the same order for everyone, with the one you used last on top. What a store pays never changes the order.</li>
+      <li>A store link is never a banner or a pop-up, and Petfi sends no product emails or product notifications. No coupon codes and no cashback.</li>
+    </ul>
+  </div>
+
+  <h2>The four places you will see a store</h2>
+
+  <div class="card spot">
+    <img src="img/store-reorder.webp" width="390" height="550" loading="lazy" alt="Petfi's Reorder screen for a bag of dog food with about 6 days left. It lists Amazon, Chewy with the note 'Autoship can deliver it on a schedule', Petco and PetSmart.">
+    <div>
+      <span class="step">1 · Never run out</span>
+      <h3>Reordering something you track</h3>
+      <p>Tell Petfi how long a bag of food, a box of litter or a flea treatment lasts, and it counts down for you. When it is nearly gone, <b>Reorder</b> lists Amazon, Chewy, Petco and PetSmart. Each one opens that store's search for the exact product you named.</p>
+      <p>The Chewy row carries one extra line, because it answers the reason you are there: Autoship can deliver it on a schedule, so the countdown never reaches zero.</p>
+      <p class="where">In the app: My care › a supply › Reorder</p>
+    </div>
+  </div>
+
+  <div class="card spot">
+    <img src="img/store-refill.webp" width="390" height="690" loading="lazy" alt="Petfi's Refill screen under the heading 'Order from a pet pharmacy'. It lists Chewy Pharmacy, 1-800-PetMeds, Petco Pharmacy and Walmart Pet Rx, and ends with 'Petfi doesn't sell or fill prescriptions'.">
+    <div>
+      <span class="step">2 · Medicines</span>
+      <h3>Refilling a prescription</h3>
+      <p>Petfi keeps each pet's medicines, counts the doses left and reminds you before they run out. <b>Refill</b> puts your own vet and pharmacy first. Below them, <b>Order from a pet pharmacy</b> lists Chewy Pharmacy, 1-800-PetMeds, Petco Pharmacy and Walmart Pet Rx.</p>
+      <p>Petfi does not sell or fill prescriptions. The pharmacy gets your vet's OK before it ships, and Petfi can copy the prescription details for you to paste in.</p>
+      <p class="where">In the app: My care › a medicine › Refill</p>
+    </div>
+  </div>
+
+  <div class="card spot">
+    <img src="img/store-vet.webp" width="390" height="600" loading="lazy" alt="Petfi's 'Talk to a vet online' screen. It lists Chewy Connect with a Vet, Vetster, Airvet, Pawp and Dutch, with a button for pet emergency numbers.">
+    <div>
+      <span class="step">3 · Pet health</span>
+      <h3>Talking to a vet online</h3>
+      <p>When you are not sure something is an emergency, <b>Talk to a vet online</b> lists Chewy Connect with a Vet, Vetster, Airvet, Pawp and Dutch, each with one plain line about what it offers. The order is fixed. The emergency numbers are one tap below.</p>
+      <p class="where">In the app: a pet's health page › Ask a vet online</p>
+    </div>
+  </div>
+
+  <div class="card spot">
+    <img src="img/store-search.webp" width="390" height="472" loading="lazy" alt="The 'Shop the web' section at the end of a Petfi search for salmon dog food, with tiles for Amazon, Chewy, Petco and PetSmart.">
+    <div>
+      <span class="step">4 · Search</span>
+      <h3>Searching for a product</h3>
+      <p>Search for a product and the results end with <b>Shop the web</b>: one tile per store, each opening that store's own results for your words. A search for a place to go, like a groomer near you, shows no store tiles at all.</p>
+      <p class="where">In the app: Search › any pet product</p>
+    </div>
+  </div>
+
+  <h2>Where store links never appear</h2>
+  <div class="card">
+    <ul>
+      <li>The feed, comments, messages and Mate Match.</li>
+      <li>Lost &amp; Found while a pet is missing, the pet emergency screen, and memorials.</li>
+      <li>Sign-up and the welcome tour.</li>
+      <li>Anything a member wrote. Petfi never rewrites a link a member posts.</li>
+    </ul>
+    <p>Petfi also never suggests a food, litter or supplement brand you do not already buy. A brand's own store appears only when you track that brand by name.</p>
+  </div>
+
+  <h2>Which links pay Petfi today</h2>
+  <div class="card">
+    <table>
+      <tr><th>Store</th><th>Today</th></tr>
+      <tr><td>Amazon</td><td><span class="paid">Paid link</span> As an Amazon Associate, Petfi earns from qualifying purchases.</td></tr>
+      <tr><td>Tuft + Paw</td><td><span class="paid">Paid link</span> Shown only to owners who track a Tuft + Paw product, and in the Pet Store.</td></tr>
+      <tr><td>Chewy, Petco, PetSmart, Tractor Supply</td><td><span class="plain">Plain link.</span> Petfi earns nothing.</td></tr>
+      <tr><td>Pet pharmacies and online vets</td><td><span class="plain">Plain link.</span> Petfi earns nothing.</td></tr>
+    </table>
+    <p>If a store on this list starts paying Petfi, its row will say Paid link in the app and this table will change. Nothing else about the screen will.</p>
+    <p class="lu">Last updated December 4, 2026. Questions: <a href="mailto:support@petfi.pet">support@petfi.pet</a></p>
+  </div>
+</div></main>
+
+<footer><div class="wrap">
+  <div class="f-in">
+    <span>© 2026 Spindola Software · Petfi™</span>
+    <span class="f-links">
+      <a href="./">Home</a>
+      <a href="app/">Open app</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:support@petfi.pet">Contact</a>
+    </span>
+  </div>
+  <p class="tm">Amazon, Chewy, Petco, PetSmart, Tractor Supply, 1-800-PetMeds, Walmart, Tuft + Paw, Vetster, Airvet, Pawp and Dutch are trademarks of their owners. A store listed here does not sponsor or endorse Petfi.</p>
+</div></footer>
+
+</body>
+</html>
