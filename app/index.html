@@ -893,6 +893,14 @@
     .faq details[open] summary::after { content: "－"; }
     .faq details p { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
 
+    /* Welcome: a look at the Home feed inside a phone outline */
+    .feed-peek { text-align: center; margin-top: 0.6rem; }
+    .feed-peek-frame { position: relative; width: 272px; max-width: 86%; height: 480px; margin: 0 auto 0.5rem; border: 8px solid #2d2a32; border-radius: 36px;
+      overflow: hidden; background: #fff8f5; box-shadow: 0 18px 40px rgba(45,42,50,0.22); cursor: pointer; }
+    .feed-peek-frame img { display: block; width: 100%; height: auto; }
+    .feed-peek-frame::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 70px; background: linear-gradient(rgba(255,248,245,0), rgba(255,248,245,0.96)); }
+    body.dark .feed-peek-frame { border-color: #55505e; }
+    .feed-peek-note { font-size: 0.82rem; color: var(--muted); margin: 0 auto; max-width: 290px; }
     .welcome-foot { text-align: center; margin-top: 1.6rem; font-size: 0.78rem; color: var(--muted); }
     .welcome-foot a { color: var(--muted); text-decoration: none; font-weight: 600; }
     .welcome-foot a:hover { color: var(--brand-text); }
@@ -1111,7 +1119,7 @@
 
     <!-- ================= WELCOME ================= -->
     <section class="screen active" id="s-welcome">
-      <div style="text-align:center; padding-top:2rem;">
+      <div style="text-align:center; padding-top:0.2rem;">
         <div style="font-size:3.5rem;">🐾</div>
         <div class="logo" style="font-size:2.2rem; margin-top:0.5rem;">Pet<span>fi</span></div>
         <p class="sub" style="margin-top:0.6rem;">Everything for pets, farm animals<br/>and the people who care for them.</p>
@@ -1121,22 +1129,29 @@
         <button class="pill-btn" onclick="setLang('es')">Sí, en español</button> <button class="pill-btn ghost" onclick="setLang('en');document.getElementById('lang-ask').style.display='none'">No, English</button></div>
       <div id="invite-slot"></div>
       <div id="resume-slot"></div>
+      <!-- A look at the Home feed (made-up members, captured by petfi-tests/play-shots/capture-welcome-feed.mjs) -->
+      <div class="feed-peek">
+        <div class="feed-peek-frame" role="button" tabindex="0" onclick="startOwner()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();startOwner();}">
+          <img src="brand/petfi-feed-preview.webp" width="640" height="1556" alt="The Petfi home feed: a Local and an Everyone tab, a box to write a post, and a photo post from a dog named Pico with Bark, comment and Share buttons" decoding="async" />
+        </div>
+        <p class="feed-peek-note">Your home feed: photos and updates from pets and people near you. Sample posts shown.</p>
+      </div>
       <h2 style="text-align:center; margin-top:1.5rem;">Join Petfi</h2>
       <p class="sub" style="text-align:center;">One account for you, with all your animals inside it.</p>
 
       <!-- The old "I'm a Pet" card is gone (stage 4): every account is a person, pets live inside it -->
       <div class="choice owner" role="button" tabindex="0" onclick="startOwner()">
         <div class="big">🐾</div>
-        <h3>I'm an animal lover</h3>
+        <h3>Create a free account</h3>
         <p>For pet owners, farmers and ranchers, future adopters, and anyone here to help. Add your pets or livestock, or skip that and just join. Post as your pets, find a breeding match, report a lost pet, look for your next pet or donate.</p>
       </div>
 
-      <p style="text-align:center;margin:0.2rem 0 0;font-size:0.9rem;">
-        <a href="#" onclick="startOrg();return false;" style="color:var(--muted);font-weight:600;">Making an account for your organization or farm? Click here to get started</a>
+      <p style="text-align:center;margin:0.2rem 0 0;">
+        <a href="#" onclick="openLogin();return false;" style="color:var(--brand-text);font-weight:700;text-decoration:none;">Already have an account? Log in</a>
       </p>
 
-      <p style="text-align:center;margin-top:1.2rem;">
-        <a href="#" onclick="openLogin();return false;" style="color:var(--brand-text);font-weight:700;text-decoration:none;">Already have an account? Log in</a>
+      <p style="text-align:center;margin:1rem 0 0;font-size:0.9rem;">
+        <a href="#" onclick="startOrg();return false;" style="color:var(--muted);font-weight:600;">Making an account for your organization or farm? Click here to get started</a>
       </p>
       <p id="welcome-play" style="display:none;text-align:center;margin-top:0.8rem;"><a href="https://play.google.com/store/apps/details?id=com.petfi.app" target="_blank" rel="noopener" style="color:var(--brand-text);font-weight:700;text-decoration:none;">📲 Get the Petfi app on Google Play</a></p>
       <p class="welcome-foot">
@@ -8087,7 +8102,7 @@
     }
 
     // ======================= SUPPORT, LEGAL & SAFETY =======================
-    const APP_VERSION = '1.33.7';
+    const APP_VERSION = '1.33.8';
     const SUPPORT_EMAIL = 'support@petfi.pet'; // forwards to the team inbox
     const LEGAL_UPDATED = 'October 5, 2026';
     // Minimum age for EVERY Petfi account, Pet or Owner. This is the one place
