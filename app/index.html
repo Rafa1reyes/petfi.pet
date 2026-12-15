@@ -7381,7 +7381,14 @@
     }
     // A pet's photo: uid/pet-<local id>-<ms>.jpg in your own folder; the one it replaces is removed
     var petPhotoFor = null;
-    function pickPetPhoto(id) { petPhotoFor = id; const f = document.getElementById('pet-photo-file'); if (f) f.click(); }
+    function pickPetPhoto(id, inputId) { petPhotoFor = id; const f = document.getElementById(inputId || 'pet-photo-file'); if (f) f.click(); }
+    // The pet's own sheet (My pets) shows the picture and the photo buttons too: redraw it if it is open
+    function petPhotoRefresh(pt) {
+      setTopAvatar();
+      if (state.tab === 'profile') rerenderTab(renderProfile);
+      const i = (state.pets || []).indexOf(pt);
+      if (i >= 0 && document.getElementById('pd-photo')) openPetDetail(i);
+    }
     async function uploadPetPhoto(blob) {
       const pt = petById(petPhotoFor);
       if (!pt || !cloud || !cloudUser) return;
@@ -7393,8 +7400,7 @@
         if (up.error) throw up.error;
         const url = cloud.storage.from('photos').getPublicUrl(path).data.publicUrl;
         pt.look = Object.assign({}, pt.look && typeof pt.look === 'object' ? pt.look : {}, { p: url });
-        saveState(); setTopAvatar();
-        if (state.tab === 'profile') rerenderTab(renderProfile);
+        saveState(); petPhotoRefresh(pt);
         if (old && old !== url) removeMyPhotos([myPhotoPath(old, PET_FILE_RE)], 'pet photo');
         toast('Looking good 📸');
       } catch (e) {
@@ -7407,8 +7413,7 @@
       const old = pt.look.p;
       pt.look = Object.assign({}, pt.look); delete pt.look.p;
       if (!Object.keys(pt.look).length) delete pt.look;
-      saveState(); setTopAvatar();
-      if (state.tab === 'profile') rerenderTab(renderProfile);
+      saveState(); petPhotoRefresh(pt);
       if (old) removeMyPhotos([myPhotoPath(old, PET_FILE_RE)], 'pet photo');
       toast('Back to the drawn icon 🎨');
     }
@@ -8102,7 +8107,7 @@
     }
 
     // ======================= SUPPORT, LEGAL & SAFETY =======================
-    const APP_VERSION = '1.33.8';
+    const APP_VERSION = '1.33.9';
     const SUPPORT_EMAIL = 'support@petfi.pet'; // forwards to the team inbox
     const LEGAL_UPDATED = 'October 5, 2026';
     // Minimum age for EVERY Petfi account, Pet or Owner. This is the one place
@@ -10028,8 +10033,23 @@ q('✨ Can I just ask a question?', 'Yes. Tap the <b>🔍</b> at the top of the 
       openTab('groups'); toast(isPrivate ? '🔒 Private group created. People ask to join, and you say yes or no.' : 'Group is live for everyone 👥');
     }
 
+    // A photo picked in "Add a pet" waits here until the pet exists (savePet uploads it)
+    var newPetPhoto = null;
+    function newPetPhotoPicked(blob) {
+      newPetPhoto = blob;
+      const el = document.getElementById('pet2-ph'); if (!el) return;
+      el.style.border = '2px solid var(--brand)';
+      el.innerHTML = '<img src="' + URL.createObjectURL(blob) + '" alt="" style="width:100%;height:100%;object-fit:cover;">';
+    }
     function openAddPet() {
+      newPetPhoto = null;
       openSheet('Add a pet',
+        '<div style="display:flex;align-items:center;gap:0.7rem;margin:0.2rem 0 0.8rem;">' +
+          '<div id="pet2-ph" style="width:64px;height:64px;border-radius:50%;overflow:hidden;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex:none;">📷</div>' +
+          '<div><button type="button" class="pill-btn ghost" onclick="document.getElementById(\'pet2-file\').click()">📷 Add a photo</button>' +
+          '<p class="sub" style="font-size:0.75rem;margin:0.25rem 0 0;">Optional. A real photo of your pet shows as their profile picture.</p></div>' +
+          '<input type="file" id="pet2-file" aria-label="📷 Add a photo" accept="image/*" style="display:none;" onchange="avatarPhotoPicked(this, newPetPhotoPicked)">' +
+        '</div>' +
         '<label for="pet2-name">Pet name</label><input id="pet2-name" placeholder="e.g. Biscuit">' +
         '<label for="pet2-species">Species</label><select id="pet2-species">' + speciesOptions('dog') + '</select>' +
         '<label for="pet2-breed">Breed (optional)</label><input id="pet2-breed" placeholder="e.g. Rottweiler, Boer, Angus">' +
@@ -10037,8 +10057,11 @@ q('✨ Can I just ask a question?', 'Yes. Tap the <b>🔍</b> at the top of the 
     }
     function savePet() {
       const name = val('pet2-name'); if (!name) { toast('Name your pet'); return; }
-      state.pets.push({ id: 'p' + hxId(), name, species: (val('pet2-species') || 'Dog').toLowerCase(), breed: val('pet2-breed') });
+      const id = 'p' + hxId(), photo = newPetPhoto;
+      newPetPhoto = null;
+      state.pets.push({ id, name, species: (val('pet2-species') || 'Dog').toLowerCase(), breed: val('pet2-breed') });
       closeSheet(); openTab('profile'); toast('Pet added 🐾');
+      if (photo) { petPhotoFor = id; uploadPetPhoto(photo); }
     }
     // Fix a pet's name, animal or breed. The pet keeps its id, so its meds,
     // vaccines, tag and care team stay with it; saveState mirrors pet_profiles.
@@ -11651,6 +11674,11 @@ q('✨ Can I just ask a question?', 'Yes. Tap the <b>🔍</b> at the top of the 
         '<div style="text-align:center;">' +
           '<div style="width:110px;height:110px;margin:0.5rem auto;border-radius:50%;overflow:hidden;border:3px solid var(--brand);background:var(--card);">' + myPetAvatar(pt, 110) + '</div>' +
           '<div class="prof-meta">' + esc(pt.breed || pt.species) + '</div>' +
+          (pt.id ? '<div id="pd-photo" style="margin:0.5rem 0 0.8rem;display:flex;gap:0.4rem;justify-content:center;flex-wrap:wrap;">' +
+            '<button class="pill-btn ghost" title="Use a photo of ' + esc(pt.name) + '" onclick="pickPetPhoto(\'' + jsStr(pt.id) + '\',\'pd-photo-file\')">📷 Use a photo</button>' +
+            (safeAvatarUrl(pt.look && pt.look.p) ? '<button class="pill-btn ghost" onclick="clearPetPhoto(\'' + jsStr(pt.id) + '\')">↺ Back to the drawn icon</button>' : '') +
+            '<input type="file" id="pd-photo-file" aria-label="📷 Use a photo" accept="image/*" style="display:none;" onchange="avatarPhotoPicked(this, uploadPetPhoto)">' +
+          '</div>' : '') +
         '</div>' +
         // Pet profiles: be this pet, and whether it shows on Petfi at all
         (iAmPerson() && personasOn() && pt.id
