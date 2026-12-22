@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lost or found a pet? Post it free on Petfi Lost &amp; Found</title>
+<meta name="description" content="Post a lost or found pet free in a minute. Petfi alerts members nearby, shows sightings and possible matches, makes a printable QR poster and keeps your home address private.">
+<meta name="theme-color" content="#c8401f">
+<link rel="canonical" href="https://petfi.org/lost-pets.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Petfi">
+<meta property="og:title" content="Lost or found a pet? Post it free on Petfi Lost &amp; Found">
+<meta property="og:description" content="Post a lost or found pet free in a minute. Petfi alerts members nearby, shows sightings and possible matches, makes a printable QR poster and keeps your home address private.">
+<meta property="og:url" content="https://petfi.org/lost-pets.html">
+<meta property="og:image" content="https://petfi.org/brand/og-image.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lost or found a pet? Post it free on Petfi Lost &amp; Found">
+<meta name="twitter:description" content="Post a lost or found pet free in a minute. Petfi alerts members nearby, shows sightings and possible matches, makes a printable QR poster and keeps your home address private.">
+<meta name="twitter:image" content="https://petfi.org/brand/og-image.png?v=2">
+<link rel="icon" href="brand/favicon-32.png">
+<link rel="apple-touch-icon" href="brand/apple-touch-180.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Petfi", "item": "https://petfi.org/" },
+        { "@type": "ListItem", "position": 2, "name": "Lost & Found", "item": "https://petfi.org/lost-pets.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Does it cost anything to post a lost or found pet?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Lost & Found is free for every Petfi member, and joining Petfi is free for adults 18 and older." } },
+        { "@type": "Question", "name": "Is my home address shown on a report?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. A report shows the town, the landmark you type and an approximate distance, never your home address. People reach you by message inside Petfi, and a phone number appears only if you choose to add one." } },
+        { "@type": "Question", "name": "What happens when someone scans my pet's Petfi QR tag?",
+          "acceptedAnswer": { "@type": "Answer", "text": "When the tag is in lost mode, whoever scans the collar with a phone camera sees that the pet is missing and can message you. They do not need a Petfi account." } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#fff8f4; --card:#ffffff; --cream:#fff1ec; --line:#f0e6e0;
+    --brand:#c8401f; --brand-dark:#a8351a; /* WCAG AA: #c8401f = 4.99:1 with white, 4.75:1 on --bg */
+    --ink:#2d2a32; --dim:#6b6772; --blue:#2f63d6;
+    --lost:#b3261e; --found:#1d6431; /* white on --lost 6.54, on --found 7.19 */
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px}
+  a{color:var(--brand)}
+  a:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,248,244,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;flex-wrap:wrap;padding:8px 0}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:21px;color:var(--brand);text-decoration:none;letter-spacing:-.5px}
+  .logo span{color:var(--ink)}
+  .btn{display:inline-block;background:var(--brand);color:#fff;font-weight:800;padding:10px 20px;border-radius:999px;text-decoration:none;font-size:15px;box-shadow:0 6px 18px rgba(255,122,89,.35)}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.big{padding:14px 28px;font-size:17px}
+  .doc{padding:44px 0 30px}
+  .crumbs{font-size:14px;color:var(--dim);margin-bottom:14px}
+  .crumbs a{text-decoration:none;font-weight:700}
+  .kicker{display:inline-block;background:var(--cream);color:var(--lost);font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:18px;border:1px solid #f6d9cd}
+  h1{font-size:40px;line-height:1.1;font-weight:900;letter-spacing:-.02em}
+  .lede{font-size:18px;color:var(--dim);margin-top:14px;max-width:680px}
+  .pair{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+  .pair a{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:16px;color:#fff;padding:12px 22px;min-height:48px;border-radius:999px;text-decoration:none}
+  .pair a:hover{filter:brightness(1.1)}
+  .pair .l{background:var(--lost)} .pair .f{background:var(--found)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 24px;margin-top:24px}
+  h2{font-size:23px;font-weight:900;letter-spacing:-.01em;margin:34px 0 10px}
+  .card h2:first-child{margin-top:0}
+  h3{font-size:18px;font-weight:900;margin:0 0 4px}
+  p{margin:10px 0;font-size:16px}
+  .spot{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center}
+  .spot img{width:100%;height:auto;display:block;border-radius:22px;border:1px solid var(--line);box-shadow:0 10px 26px rgba(45,42,50,.10)}
+  .steps{list-style:none;counter-reset:s;display:grid;gap:12px;margin-top:6px}
+  .steps li{counter-increment:s;position:relative;padding-left:46px;font-size:16px;color:var(--dim)}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .steps b{display:block;color:var(--ink)}
+  .ticks{list-style:none;display:grid;gap:12px;margin-top:6px}
+  .ticks li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+  .ticks .i{flex-shrink:0;width:34px;height:34px;border-radius:11px;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:18px}
+  .ticks span{color:var(--dim)}
+  .privacy{background:#eef8f0;border:1px solid #cfe9d6;border-radius:16px;padding:14px 16px;font-size:15.5px;color:#1d4d2a;margin-top:22px}
+  .recent{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:12px;list-style:none}
+  .rep{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);height:100%}
+  .rep:hover{border-color:var(--brand)}
+  .rep img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--cream)}
+  .rep .b{padding:10px 12px 12px}
+  .rep .k{display:inline-block;color:#fff;font-size:11.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px}
+  .rep .k.lost{background:var(--lost)} .rep .k.found{background:var(--found)}
+  .rep .n{display:block;font-weight:900;font-size:16.5px;margin-top:4px}
+  .rep .m{display:block;color:var(--dim);font-size:14px}
+  .small{color:var(--dim);font-size:14.5px}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:16px;margin-top:10px}
+  .faq summary{cursor:pointer;padding:14px 18px;font-weight:800;font-size:16.5px}
+  .faq .a{padding:0 18px 14px;color:var(--dim);font-size:15.5px}
+  .band{background:var(--brand);color:#fff;border-radius:24px;padding:34px 26px;text-align:center;margin-top:34px}
+  .band h2{color:#fff;margin:0 0 6px}
+  .band p{color:#fff}
+  .band .btn{background:#fff;color:var(--brand-dark);box-shadow:none;margin-top:8px}
+  footer{border-top:1px solid var(--line);padding:32px 0 46px;font-size:13.5px;color:#7d7067;margin-top:34px}
+  .f-in{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .f-links{display:flex;gap:16px;flex-wrap:wrap}
+  .f-links a{color:var(--brand);text-decoration:none;font-weight:700}
+  @media(max-width:680px){
+    .spot{grid-template-columns:1fr;gap:18px}
+    .spot img{max-width:260px;margin:0 auto}
+  }
+  @media(max-width:560px){
+    h1{font-size:31px}
+    h2{font-size:20px}
+    .lede{font-size:16.5px}
+    .wrap{padding:0 18px}
+    .card{padding:20px 18px;border-radius:16px}
+    .doc{padding:30px 0 20px}
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap nav-in">
+  <a class="logo" href="./">🐾 Pet<span>fi</span></a>
+  <a class="btn" href="app/?src=lostpage">Open Petfi free</a>
+</div></nav>
+
+<main class="doc"><div class="wrap">
+  <p class="crumbs"><a href="./">Petfi</a> › Lost &amp; Found</p>
+  <span class="kicker">🔎 Lost &amp; Found</span>
+  <h1>Lost a pet, or found one? Post it free in a minute.</h1>
+  <p class="lede">Petfi Lost &amp; Found is a lost and found board for your whole area, free for every member. Post a lost or found pet, and the people near you start looking.</p>
+  <div class="pair"><a class="l" href="app/?src=lostpage">🚨 I lost my pet</a><a class="f" href="app/?src=lostpage">🐾 I found a pet</a></div>
+  <p class="small">Free to join · Adults 18+ · Works in any phone browser, or get it on Google Play</p>
+
+  <section id="recent" class="card" hidden aria-labelledby="recent-h">
+    <h2 id="recent-h">Recent reports</h2>
+    <p class="small">The newest lost and found pets posted on Petfi. Tap one to see it and help.</p>
+    <ul class="recent" id="recent-list"></ul>
+  </section>
+
+  <div class="card spot">
+    <img src="img/app-lost.webp" width="600" height="1200" decoding="async" alt="The Petfi Lost &amp; Found board: buttons for I lost my pet and I found a pet, distance choices of 25, 50 or 100 miles or statewide, and cards for a lost beagle and a found grey tabby within 5 miles.">
+    <div>
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><b>Post the report.</b>Tap I lost my pet or I found a pet, add a photo, what kind of animal it is, and the town and a landmark where it was last seen.</li>
+        <li><b>People nearby get an alert.</b>Members near you hear about it. Each member chooses how close an alert has to be, or turns alerts off.</li>
+        <li><b>Sightings and matches come in.</b>Members can tap "I saw them" to report a sighting, and Petfi shows found reports that could be your pet.</li>
+        <li><b>They message you inside Petfi.</b>No one needs your phone number unless you choose to add it. When your pet is home, mark the report found.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h2>Everything on the board</h2>
+  <div class="card">
+    <ul class="ticks">
+      <li><span class="i" aria-hidden="true">📍</span><div><b>Search near or far.</b> <span>Within 25, 50 or 100 miles, or your whole state. Filter by lost or found and by animal.</span></div></li>
+      <li><span class="i" aria-hidden="true">🔔</span><div><b>Alerts when a pet goes missing near you.</b> <span>You choose how close, or turn them off.</span></div></li>
+      <li><span class="i" aria-hidden="true">👀</span><div><b>Sightings and possible matches.</b> <span>"I saw them" reports a sighting; found reports that could be your pet show up for you.</span></div></li>
+      <li><span class="i" aria-hidden="true">🖨️</span><div><b>A printable poster in one tap,</b> <span>with a QR code, ready for the corner store and the dog park.</span></div></li>
+      <li><span class="i" aria-hidden="true">🏷️</span><div><b>Works with the free QR ID tag.</b> <span>Switch your pet's tag to lost mode, and anyone who scans the collar sees they are missing and can message you, with no account needed.</span></div></li>
+    </ul>
+    <p class="privacy">🔒 <b>Your home stays private.</b> A report shows the town and the landmark you choose, and distances are approximate. Members message you inside Petfi; a phone number is shown only if you add one.</p>
+  </div>
+
+  <h2>Questions</h2>
+  <div class="faq">
+    <details><summary>Does it cost anything to post a lost or found pet?</summary><div class="a"><p>No. Lost &amp; Found is free for every Petfi member, and joining Petfi is free for adults 18 and older.</p></div></details>
+    <details><summary>Is my home address shown on a report?</summary><div class="a"><p>No. A report shows the town, the landmark you type and an approximate distance, never your home address. People reach you by message inside Petfi, and a phone number appears only if you choose to add one.</p></div></details>
+    <details><summary>What happens when someone scans my pet's Petfi QR tag?</summary><div class="a"><p>When the tag is in lost mode, whoever scans the collar with a phone camera sees that the pet is missing and can message you. They do not need a Petfi account.</p></div></details>
+  </div>
+
+  <div class="band">
+    <h2>Every minute counts</h2>
+    <p>Post your report now and let the people near you help bring them home.</p>
+    <a class="btn big" href="app/?src=lostpage">Open Petfi free</a>
+  </div>
+</div></main>
+
+<footer><div class="wrap">
+  <div class="f-in">
+    <span>© 2026 Spindola Software · Petfi™</span>
+    <span class="f-links">
+      <a href="./">Home</a>
+      <a href="app/?src=lostpage">Open app</a>
+      <a href="farms.html">Farms</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:support@petfi.pet">Contact</a>
+    </span>
+  </div>
+</div></footer>
+
+<script>
+/* Recent reports from the public petfi_public_lost_recent() function. The block
+   stays hidden on any error or an empty result. Everything is set with textContent. */
+(function () {
+  var SUPA = 'https://zddvxvjxokxtgnwqjnzm.supabase.co';
+  var KEY = 'sb_publishable_KegUckkbv_nTuQjDwH66aQ_HCzkBpGL';
+  var box = document.getElementById('recent'), list = document.getElementById('recent-list');
+  if (!box || !list || !window.fetch) return;
+  function str(v, max) { return typeof v === 'string' ? v.trim().slice(0, max || 80) : ''; }
+  function ago(iso) {
+    var t = Date.parse(iso); if (!isFinite(t)) return '';
+    var m = Math.max(0, Math.round((Date.now() - t) / 60000));
+    if (m < 60) return m <= 1 ? 'just now' : m + ' min ago';
+    var h = Math.round(m / 60); if (h < 24) return h + (h === 1 ? ' hour ago' : ' hours ago');
+    var d = Math.round(h / 24); return d + (d === 1 ? ' day ago' : ' days ago');
+  }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
+  fetch(SUPA + '/rest/v1/rpc/petfi_public_lost_recent', {
+    method: 'POST',
+    headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
+    body: '{}'
+  }).then(function (r) { return r.ok ? r.json() : null; }).then(function (rows) {
+    if (!Array.isArray(rows)) return;
+    var shown = 0;
+    rows.slice(0, 12).forEach(function (x) {
+      if (!x || x.id == null) return;
+      var id = String(x.id);
+      if (!/^[A-Za-z0-9_-]{1,64}$/.test(id)) return;
+      var kind = x.kind === 'found' ? 'found' : x.kind === 'lost' ? 'lost' : '';
+      if (!kind) return;
+      var a = el('a', 'rep'); a.href = 'https://go.petfi.pet/l/' + encodeURIComponent(id);
+      if (x.status && x.status !== 'open') return; // reunited reports stay off the "recent" list
+      var photo = str(x.photo || x.photo_url, 500);
+      if (photo.indexOf(SUPA + '/storage/v1/object/public/') === 0) {
+        var img = el('img'); img.src = photo; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+        img.width = 400; img.height = 300; img.referrerPolicy = 'no-referrer';
+        img.onerror = function () { img.remove(); };
+        a.appendChild(img);
+      }
+      var b = el('div', 'b');
+      b.appendChild(el('span', 'k ' + kind, kind === 'lost' ? 'Lost' : 'Found'));
+      var species = str(x.species, 40), breed = str(x.breed, 60);
+      b.appendChild(el('span', 'n', str(x.name || x.pet_name, 60) || (kind === 'found' ? 'Found ' : 'Lost ') + (species || 'pet').toLowerCase()));
+      var what = [breed, species].filter(Boolean).join(' · ');
+      if (what) b.appendChild(el('span', 'm', what));
+      var where = [[str(x.area, 80), str(x.st, 2)].filter(Boolean).join(', '), ago(x.created_at)].filter(Boolean).join(' · ');
+      if (where) b.appendChild(el('span', 'm', where));
+      a.appendChild(b);
+      var li = el('li'); li.appendChild(a); list.appendChild(li);
+      shown++;
+    });
+    if (shown) box.hidden = false;
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>

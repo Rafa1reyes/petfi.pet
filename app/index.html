@@ -2,12 +2,30 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <script>/* One home per kind of visitor. Logins belong to one web address: the Google Play
+     app runs on petfi.pet/app/, people on the web belong on petfi.org/app/. Shared links
+     point at petfi.pet so the Android app can open them; a web visitor who follows one
+     and has no login here is sent to the same link on petfi.org, where web members are
+     signed in. Never inside the Play app, never for someone signed in on this address. */
+  (function () {
+    try {
+      if (!/^(www\.)?petfi\.pet$/i.test(location.hostname)) return;
+      if (!/[?&](u|ref|lf|mate|care)=/.test(location.search)) return;
+      if (localStorage.getItem('sb-zddvxvjxokxtgnwqjnzm-auth-token')) return;
+      if (/^android-app:\/\//.test(document.referrer) || sessionStorage.getItem('petfi-play-app') === '1') return;
+      if (typeof window.getDigitalGoodsService === 'function' || navigator.standalone === true) return;
+      if (window.matchMedia && ['standalone', 'fullscreen', 'minimal-ui'].some(function (m) { return matchMedia('(display-mode: ' + m + ')').matches; })) return;
+      location.replace('https://petfi.org' + location.pathname + location.search + location.hash);
+    } catch (e) {}
+  })();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="Petfi — the social world for pets and the people who love them. Make friends, find pet places nearby, shop, and care for your crew." />
+  <meta name="description" content="Everything your pet needs in one free app: friends, Lost &amp; Found, a free QR ID tag, Mate Match, local services and a store. Half our profit goes back to animals." />
   <meta name="theme-color" content="#ff7a59" />
-  <meta property="og:title" content="Petfi — Social for Pets & Their People" />
-  <meta property="og:description" content="Make pet friends, find parks & vets nearby, shop the pet store, and never miss a feeding time." />
+  <link rel="canonical" href="https://petfi.org/app/" />
+  <meta property="og:title" content="Petfi: Everything Your Pet Needs, in One Free App" />
+  <meta property="og:description" content="Everything your pet needs in one free app: friends, Lost &amp; Found, a free QR ID tag, Mate Match, local services and a store. Half our profit goes back to animals." />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://petfi.org/brand/og-image.png?v=2" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="brand/apple-touch-180.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1153,7 +1171,9 @@
       <p style="text-align:center;margin:1rem 0 0;font-size:0.9rem;">
         <a href="#" onclick="startOrg();return false;" style="color:var(--muted);font-weight:600;">Making an account for your organization or farm? Click here to get started</a>
       </p>
+      <div id="welcome-feed"></div>
       <p id="welcome-play" style="display:none;text-align:center;margin-top:0.8rem;"><a href="https://play.google.com/store/apps/details?id=com.petfi.app" target="_blank" rel="noopener" style="color:var(--brand-text);font-weight:700;text-decoration:none;">📲 Get the Petfi app on Google Play</a></p>
+      <p id="welcome-ios" class="sub" style="display:none;text-align:center;margin-top:0.8rem;font-size:0.85rem;">📱 On iPhone: tap the Share button in Safari, then <b>Add to Home Screen</b>. Petfi then opens like any other app.</p>
       <p class="welcome-foot">
         <a href="#" onclick="openTerms();return false;">Terms</a> ·
         <a href="#" onclick="openPrivacy();return false;">Privacy</a> ·
@@ -1260,16 +1280,14 @@
       <button class="back" onclick="show('s-welcome')">← Back</button>
       <div class="steps"><div class="dot on" style="background:var(--blue);"></div><div class="dot"></div><div class="dot"></div></div>
       <h1>Tell us about you</h1>
-      <p class="sub">Your name is what other members see. Your ZIP finds parks, vets and members near you.</p>
+      <p class="sub">Your name is what other members see.</p>
 
       <label for="owner-name">Your name</label>
-      <input type="text" id="owner-name" placeholder="e.g. Jordan" />
-      <label for="owner-zip">ZIP code</label>
-      <input type="text" id="owner-zip" inputmode="numeric" maxlength="5" placeholder="e.g. 33101" />
-      <label for="owner-age">Age <small style="color:var(--muted);font-weight:400;">(<span class="min-age">18</span> or older)</small></label>
-      <input type="number" id="owner-age" inputmode="numeric" placeholder="e.g. 34" />
+      <input type="text" id="owner-name" placeholder="e.g. Jordan" onkeydown="if(event.key==='Enter')goOwnerInterests()" />
+      <label for="owner-zip">ZIP code <small style="color:var(--muted);font-weight:400;">(optional)</small></label>
+      <input type="text" id="owner-zip" inputmode="numeric" maxlength="5" placeholder="e.g. 33101" onkeydown="if(event.key==='Enter')goOwnerInterests()" />
+      <p class="sub" style="font-size:0.8rem;margin:0.3rem 0 0;">Your ZIP shows you pets, people and lost-pet alerts near you. It is never shown to other members.</p>
 
-      <div class="note">🔒 Your ZIP and age are never shown to other members. ID verification is a one-time $3 check, and it's optional for pet owners. Nothing is uploaded during sign-up.</div>
       <button class="btn blue" onclick="goOwnerInterests()">Continue</button>
     </section>
 
@@ -1298,11 +1316,11 @@
 
     <!-- ================= OWNER: FIRST PET ================= -->
     <section class="screen" id="s-owner-pet">
-      <button class="back" onclick="show('s-owner-interests')">← Back</button>
-      <div class="steps"><div class="dot on" style="background:var(--blue);"></div><div class="dot on" style="background:var(--blue);"></div><div class="dot on" style="background:var(--blue);"></div></div>
+      <button class="back" onclick="show('s-owner')">← Back</button>
+      <div class="steps"><div class="dot on" style="background:var(--blue);"></div><div class="dot on" style="background:var(--blue);"></div><div class="dot"></div></div>
       <h1>Who's your pet? 🐾</h1>
-      <p class="sub">Your pet gets their own profile you can post as, plus reminders, a free ID tag and a health record. Farm animals count too. You can add more later, and if you don't have a pet right now, just tap Skip for now.</p>
-      <label for="owner-pet-name">Pet name</label>
+      <p class="sub">Your pet gets their own profile you can post as, friends of their own and a free ID tag. Farm animals count too. You can add more later. No pet right now? Leave the name empty and continue.</p>
+      <label for="owner-pet-name">Pet name <small style="color:var(--muted);font-weight:400;">(optional)</small></label>
       <input type="text" id="owner-pet-name" maxlength="40" placeholder="e.g. Biscuit" oninput="ownerPetPreview()" />
       <label>Species</label>
       <div class="grid" id="owner-pet-grid"></div>
@@ -1313,8 +1331,8 @@
       <input type="text" id="owner-pet-breed" maxlength="60" placeholder="e.g. Golden Retriever" oninput="ownerPetPreview()" />
       <div class="avatar-wrap" style="margin:0.8rem 0 0.2rem;"><span class="avatar" id="owner-pet-ava"></span></div>
       <p class="sub" style="text-align:center;margin-bottom:0.6rem;" id="owner-pet-cap"></p>
-      <button class="btn blue" onclick="goOwnerPet(true)">Build my home page</button>
-      <button class="btn secondary" onclick="goOwnerPet(false)">Skip for now</button>
+      <button class="btn blue" onclick="goOwnerPet(true)">Continue</button>
+      <button class="btn secondary" onclick="goOwnerPet(false)">I don't have a pet right now</button>
     </section>
 
     <!-- ================= ORGANIZATION: DETAILS ================= -->
@@ -1328,7 +1346,7 @@
       <input type="text" id="org-zip" inputmode="numeric" maxlength="5" placeholder="e.g. 33101" />
       <div id="org-fields"></div>
       <label class="age-ok"><input type="checkbox" id="org-auth" /><span>I am authorized to represent this organization.</span></label>
-      <div class="note">🎁 Try Petfi free for 3 days. After that, a person who represents the organization verifies their ID once ($3) to keep the account, sell, and wear the verified badge. Your ZIP is never shown to other members.</div>
+      <div class="note">🎁 Your profile, posting and messaging are free. To sell and wear the verified badge, a person who represents the organization verifies their ID once ($3). Your ZIP is never shown to other members.</div>
       <button class="btn blue" onclick="goOrgAccount()">Continue</button>
     </section>
 
@@ -1443,7 +1461,23 @@
       try {
         const q = new URLSearchParams(location.search).get('src');
         if (q && /^[a-z]{2,16}$/.test(q)) { localStorage.setItem('petfi-src', q); return q; }
-        return localStorage.getItem('petfi-src') || '';
+        const had = localStorage.getItem('petfi-src');
+        if (had) return had;
+        // No label on the link: say what we can tell without one. The kind of shared link,
+        // else the site they came from (its name only, never the page).
+        const p = new URLSearchParams(location.search);
+        let g = p.get('lf') ? 'lost' : p.get('mate') ? 'mate' : p.get('care') ? 'care' : (p.get('u') || p.get('ref')) ? 'invite' : '';
+        if (!g && /^android-app:\/\/com\.petfi\.app/.test(document.referrer)) g = 'playapp';
+        if (!g && document.referrer) {
+          const h = new URL(document.referrer).hostname.toLowerCase();
+          const m = [['facebook', /(^|\.)(facebook|fb)\.(com|me)$/], ['instagram', /(^|\.)instagram\.com$/], ['google', /(^|\.)google\.[a-z.]+$/], ['bing', /(^|\.)bing\.com$/],
+            ['nextdoor', /(^|\.)nextdoor\.com$/], ['tiktok', /(^|\.)tiktok\.com$/], ['youtube', /(^|\.)youtube\.com$/], ['reddit', /(^|\.)reddit\.com$/], ['twitter', /(^|\.)(twitter\.com|x\.com|t\.co)$/],
+            ['golink', /^go\.petfi\.pet$/], ['site', /(^|\.)petfi\.(org|pet)$/]].find(x => x[1].test(h));
+          g = m ? m[0] : 'web';
+        }
+        if (!g) g = 'direct';
+        localStorage.setItem('petfi-src', g);
+        return g;
       } catch (e) { return ''; }
     })();
     const EV_SENT = {};
@@ -2742,11 +2776,9 @@
       if (!name) { toast('What should we call you?'); return; }
       const zip = val('owner-zip');
       if (zip && !/^\d{5}$/.test(zip)) { toast('ZIP should be 5 digits'); return; }
-      const ageTxt = val('owner-age'), age = Number(ageTxt);
-      if (!ageTxt) { toast('Please enter your age'); return; }
-      if (!/^\d+$/.test(ageTxt) || age > 120) { toast('Please enter your age as a whole number, like 34'); return; }
-      if (age < MIN_AGE) { toast('Petfi is for adults ' + MIN_AGE + ' and older'); return; }
-      show('s-owner-interests');
+      // Age is asked once, as the 18+ box on the login step. "What brings you here?"
+      // (s-owner-interests) is no longer a sign-up step; everyone starts with all three audiences.
+      showOwnerPet();
     }
 
     function toggleInterest(el) {
@@ -2763,7 +2795,6 @@
       state.displayName = val('owner-name') || 'New Owner';
       const zip = val('owner-zip');
       state.zip = /^\d{5}$/.test(zip) ? zip : '';
-      state.age = val('owner-age');
       // Honest by default: nobody is "verified" until real ID checks exist.
       // Owner accounts can sell and advertise right away (labeled as such).
       state.verified = false;
@@ -2807,7 +2838,7 @@
       if (cap) cap.textContent = (n || 'Your pet') + ' the ' + (br || speciesLabel(sp));
     }
     function goOwnerPet(has) {
-      if (has && !val('owner-pet-name')) { toast('What\'s your pet\'s name?'); return; }
+      // An empty name just continues: no pet yet is fine, they can add one inside
       if (!has) document.getElementById('owner-pet-name').value = '';
       goAccount('owner');
     }
@@ -2838,6 +2869,9 @@
       return isFinite(end) ? Math.max(0, end - Date.now()) : 0;
     }
     function orgTrialOn() { return orgTrialMsLeft() > 0; }
+    // Since 2026-12-22 the server gives organizations no deadline (its date is a
+    // century away): posting is free, and the ID check only opens selling and the badge.
+    function orgFree() { return orgTrialMsLeft() > 366 * 86400000; }
     function orgTrialLeftText() {
       const h = Math.ceil(orgTrialMsLeft() / 3600000);
       return h > 24 ? Math.ceil(h / 24) + ' days' : h > 1 ? h + ' hours' : 'less than an hour';
@@ -2999,12 +3033,17 @@
       clearInterval(orgGateTimer); orgGateTimer = null;
       enterApp(); // turns the profile visible the first time (orgShown)
       if (!appActive()) return;
-      if (orgTrialOn()) toast('🎉 Your ' + ORG_TRIAL_DAYS + '-day free trial has started. Look around!');
+      if (orgFree()) toast('🎉 Welcome to Petfi. Look around!');
+      else if (orgTrialOn()) toast('🎉 Your ' + ORG_TRIAL_DAYS + '-day free trial has started. Look around!');
       else toast('🏢 ' + (state.displayName || 'Your organization') + ' is verified and live on Petfi');
     }
     // The trial card an unverified organization sees on Home and Me
     function orgTrialCard() {
       if (!orgTrialOn()) return '';
+      if (orgFree()) return '<div class="get-verified" style="margin:0 0 0.9rem;">' +
+        '<h4>🪪 Get the verified badge</h4>' +
+        '<p>Posting, messaging and your profile are free. To sell, list in Mate Match' + (iAmFarm() ? ', appear in Farm Stuff' : '') + ' and wear the ✔︎ badge, the person who runs ' + esc(state.displayName || 'your organization') + ' verifies their ID once ($3).</p>' +
+        '<button class="pill-btn" onclick="startVerify()">🪪 Verify now</button></div>';
       return '<div class="get-verified" style="margin:0 0 0.9rem;">' +
         '<h4>⏳ Free trial: ' + orgTrialLeftText() + ' left</h4>' +
         '<p>Look around, post, message members and set up your profile. To stay on Petfi after the trial, the person who runs ' + esc(state.displayName || 'your organization') + ' verifies their ID once ($3). Selling, Mate Match listings' + (iAmFarm() ? ', your Farm Stuff listing' : '') + ' and the ✔︎ badge open with it.</p>' +
@@ -3276,8 +3315,9 @@
       }
       openSheet('🎉 Welcome to Petfi, ' + esc((state.displayName || '').split(' ')[0] || 'friend') + '!',
         '<p class="sub" style="font-size:0.88rem;">Here\'s your world in 20 seconds — everything you see is real, from real members:</p>' +
-        row('🔒', 'My care', 'Meds, vaccines and refill reminders, a health record, and a free QR ID tag for your pet\'s collar') +
         row('🏠', 'Home', 'Two feeds — 🏡 Local (50 miles, unfiltered) and 🌎 Everyone (nationwide, family-friendly)') +
+        row('🚨', 'Lost &amp; Found', 'Report a lost or found pet and members nearby are alerted. It\'s on Nearby') +
+        row('🏷️', 'Free ID tag', 'A QR code for your pet\'s collar: whoever finds them can message you. It\'s in My care, with reminders') +
         row('💘', 'Mate Match', 'Find a breeding partner for your dog, cat, goat, cattle or chickens near you') +
         row('📍', 'Nearby', 'Members and breeding partners near you, plus real dog parks, stores & vets') +
         row('🚜', 'Farm Stuff', 'Local farms that sell milk, meat, eggs, honey and produce straight to you') +
@@ -3885,7 +3925,9 @@
     // ---- New member: one next step at a time ----
     function startSteps() {
       const pets = hxPets(), pet = pets.find(x => !hxPassed(x.id)), skip = state.startSkip || [], s = [];
-      if (state.accountType === 'owner' && !pets.length) s.push({ k: 'pet', emo: '🐾', t: 'Add your pet', sub: 'Their reminders, free ID tag and health record start here', go: 'openAddPet()' });
+      if (state.accountType === 'owner' && !pets.length) s.push({ k: 'pet', emo: '🐾', t: 'Add your pet', sub: 'Their own profile, friends and a free ID tag start here', go: 'openAddPet()' });
+      // The feed only comes alive if new members post: saying hello is the second step
+      if (cloudUser && feedLoadedOnce && !state.postedAt && !FEED.some(p => p.mine)) s.push({ k: 'post', emo: '👋', t: pet ? 'Introduce ' + pet.name : 'Say hello', sub: 'One photo and a line is plenty. Members near you see it first', go: pet ? "openCompose('Meet " + jsStr(pet.name) + ", my " + jsStr(pet.breed || pet.species) + "! 🐾')" : 'openCompose()' });
       if (pet && cloudUser && tagsLoadedAt && !TAGS[pet.id]) s.push({ k: 'tag', emo: '🏷️', t: 'Make ' + pet.name + '\'s free ID tag', sub: 'A QR code for the collar: whoever finds ' + pet.name + ' can message you', go: "renderPetTag('" + jsStr(pet.id) + "')" });
       if (cloudUser && ('Notification' in window) && Notification.permission === 'default') s.push({ k: 'push', emo: '🔔', t: 'Turn on notifications', sub: 'Messages, friend requests, finders and care reminders, even with Petfi closed', go: 'askNotifPermission()' });
       if (pet && !(state.vaccines || []).length && !(state.meds || []).length) s.push({ k: 'care', emo: '💉', t: 'Add ' + pet.name + '\'s vaccines', sub: 'We remind you two weeks before each one is due', go: "openVaccineForm('','" + jsStr(pet.id) + "')" });
@@ -3934,10 +3976,11 @@
       h += lfHomeStrip(); // Lost & Found: one quiet line, or a calm alert when a pet is lost close by
       // Petfi's reason for existing, one tap from the feed
       if (!start) {
-        h += '<div class="mm-banner" onclick="openTab(\'mate\')"><div class="i">💘</div><div><b>Looking for a breeding partner?</b><small>Dogs, cats, goats, cattle, chickens — find one near you</small></div><span class="chev">›</span></div>';
+        // Mate Match gets its banner once there is something to find; an empty board is not a welcome
+        if (CLOUD_MATES.length) h += '<div class="mm-banner" onclick="openTab(\'mate\')"><div class="i">💘</div><div><b>Looking for a breeding partner?</b><small>Dogs, cats, goats, cattle, chickens — find one near you</small></div><span class="chev">›</span></div>';
         h += streakCard();
-        h += promptCard();
       }
+      h += promptCard(); // today's question: a reason to post, new members included
 
       // Which feed is this, in one line
       h += scope === 'local'
@@ -3962,6 +4005,12 @@
         } else if (scope === 'local') {
           h += '<div class="empty-state"><div class="es-emo">🏡</div><h3>It\'s quiet around here</h3><p>Nothing posted within ' + LOCAL_RADIUS_MI + ' miles yet — be the first voice in your area.</p>' +
             '<button class="pill-btn" onclick="openCompose()">📣 Say something</button> <button class="pill-btn ghost" onclick="setFeedScope(\'national\')">🌎 See Everyone</button></div>';
+          // Never a dead end: the newest posts from everywhere sit under the quiet note
+          const far = feedFor('national').slice(0, 8);
+          if (far.length) {
+            h += '<div class="sec"><h3>Meanwhile, across Petfi</h3><span class="link" onclick="setFeedScope(\'national\')">See all ›</span></div>';
+            far.forEach(p => { h += feedCard(p, FEED.indexOf(p), false); });
+          }
         } else {
           h += '<div class="empty-state"><div class="es-emo">🐾</div><h3>The park is quiet</h3>' +
             '<p>No posts yet — you\'re one of the first here. Introduce ' + first + ' and get the feed going.</p>' +
@@ -4075,7 +4124,11 @@
       const text = (p.who || 'A pet') + ' on Petfi: ' + clip + (p.text || '').slice(0, 120);
       // The link opens the author's profile (and carries my invite), so a shared post brings people in
       const author = p.authorId && UUID_RE.test(p.authorId) ? p.authorId : (p.mine && cloudUser ? cloudUser.id : null);
-      const url = author ? shareProfileLink(author) : shareInviteLink();
+      // A post in the Everyone feed previews with its own photo (go.petfi.pet/p/<id>); people land on the author
+      const own = goLive && p.cloudId && postScope(p) === 'national' && !p.groupId && /^\d+$/.test(String(p.cloudId));
+      const url = own ? SHARE_GO + '/p/' + p.cloudId + (cloudUser ? '?ref=' + cloudUser.id : '')
+        : author ? shareProfileLink(author) : shareInviteLink();
+      track('share_open', 'post');
       if (navigator.share) { navigator.share({ title: 'Petfi', text, url }).catch(() => {}); return; }
       try { navigator.clipboard.writeText(text + ' ' + url).then(() => toast('Copied — paste it anywhere ↗️'), () => toast('Could not copy')); }
       catch (e) { toast('Sharing isn\'t available here'); }
@@ -8061,6 +8114,36 @@
           ? '💌 <b>' + esc(shown.username) + '</b> invited you to Petfi. Join free and you\'ll be connected right away.'
           : (inviter ? '💌 <b>' + esc(inviter.username) + '</b> shared this profile with you. ' : '') + 'Join free to say hi to <b>' + esc(shown.username) + '</b>, make friends and message.') + '</p>';
     }
+    // Signed out on the welcome screen: a few real posts, so a visitor sees Petfi is a
+    // living feed before making an account. The server hands out only public posts
+    // (petfi_welcome_feed: Everyone feed, visible authors, nothing reported), and the
+    // same family-friendly word check as the Everyone feed runs here too. Any error,
+    // or fewer than two posts, and the block simply isn't there.
+    async function renderWelcomeFeed() {
+      const slot = document.getElementById('welcome-feed');
+      if (!slot || !cloud) return;
+      let rows = [];
+      try { const r = await cloud.rpc('petfi_welcome_feed'); if (r.error || !Array.isArray(r.data)) return; rows = r.data; } catch (e) { return; }
+      rows = rows.filter(p => p && (p.body || p.photo) && isPG(p.body || '') && isPG(p.author_name || '')).slice(0, 3);
+      if (rows.length < 2) return;
+      const card = p => {
+        const photo = safeAvatarUrl(p.photo), ava = safeAvatarUrl(p.author_photo);
+        const sp = String(p.author_species || '').toLowerCase();
+        const lk = p.author_look && typeof p.author_look === 'object' ? p.author_look : {};
+        const face = ava ? photoAvatar(ava, 40) : sp && SPECIES_ART[sp] ? petAvatar(sp, p.author_breed || '', 40, { v: lk.v || null, a: lk.a || null }) : '<div class="emo" style="font-size:28px;">' + (sp && SPECIES_EMO[sp] ? SPECIES_EMO[sp] : '🙂') + '</div>';
+        const n = Number(p.likes) || 0, c = Number(p.comments) || 0;
+        return '<div class="post" style="cursor:pointer;" role="button" tabindex="0" onclick="track(\'welcome_post\');startOwner()">' +
+          '<div class="post-head"><div class="pa" style="width:40px;height:40px;">' + face + '</div>' +
+          '<div><div class="post-name">' + esc(String(p.author_name || 'A Petfi member').slice(0, 40)) + '</div><div class="post-sub">' + esc(timeAgo(p.created_at)) + '</div></div></div>' +
+          (p.body ? '<div class="post-body">' + esc(String(p.body).slice(0, 200)) + '</div>' : '') +
+          (photo ? '<img src="' + esc(photo) + '" alt="" loading="lazy" style="display:block;width:100%;max-height:320px;object-fit:cover;border-radius:14px;margin-top:0.5rem;">' : '') +
+          '<div class="post-sub" style="margin-top:0.5rem;">' + (n ? '🐾 ' + n + (c ? ' · ' : '') : '') + (c ? '💬 ' + c : '') + '</div></div>';
+      };
+      slot.innerHTML = '<h2 style="text-align:center;margin-top:1.6rem;">On Petfi right now</h2>' +
+        '<p class="sub" style="text-align:center;">Real posts from members. Join free to bark back, comment and post your own.</p>' +
+        rows.map(card).join('') +
+        '<button class="btn" style="margin-top:0.8rem;" onclick="startOwner()">🐾 Create a free account</button>';
+    }
     // Inside the app (any login): a newcomer sends the inviter a friend
     // request and meets the shared profile after the welcome tour; a member
     // who opens a link just lands on that profile.
@@ -8107,7 +8190,7 @@
     }
 
     // ======================= SUPPORT, LEGAL & SAFETY =======================
-    const APP_VERSION = '1.33.9';
+    const APP_VERSION = '1.34.0';
     const SUPPORT_EMAIL = 'support@petfi.pet'; // forwards to the team inbox
     const LEGAL_UPDATED = 'October 5, 2026';
     // Minimum age for EVERY Petfi account, Pet or Owner. This is the one place
@@ -8309,7 +8392,7 @@ q('✨ Can I just ask a question?', 'Yes. Tap the <b>🔍</b> at the top of the 
         '<details><summary>🔒 Who can see my stuff?</summary><p>Posts and your profile card are visible to Petfi members. Your reminders, calendar, and mate picks are private by default. You can hide yourself from Nearby and limit messages to friends in Settings.</p></details>' +
         '<details><summary>🚫 Someone\'s bothering me</summary><p>Open their profile and tap <b>Block</b> — they can\'t message you or see you nearby anymore. Use <b>Report</b> for anything that breaks the rules; reports are anonymous and we review them.</p></details>' +
         '<details><summary>🗑 How do I delete my account?</summary><p>Me tab → <b>Account &amp; security</b> → Delete my account. Everything you\'ve posted and saved is permanently erased.</p></details>' +
-        '<details><summary>🚜 What is Farm Stuff?</summary><p>A page of local farms that sell straight to regular people: milk, meat, eggs, honey, produce and more. Farms with a blue ✔︎ have their own Petfi page and passed the ID check. The others are listed from public information to get you started; call ahead for hours. Farms and organizations can try Petfi free for 3 days, then verify once to stay.</p></details>' +
+        '<details><summary>🚜 What is Farm Stuff?</summary><p>A page of local farms that sell straight to regular people: milk, meat, eggs, honey, produce and more. Farms with a blue ✔︎ have their own Petfi page and passed the ID check. The others are listed from public information to get you started; call ahead for hours. Farms and organizations can post on Petfi free, and verify once to get listed here and sell.</p></details>' +
         '</div>' +
         '<button class="btn" onclick="closeSheet();openAskDev(\'help\')">🙋 Still stuck? Ask the developer</button>' +
         '<button class="btn secondary" onclick="closeSheet()">Close</button>');
@@ -10446,8 +10529,30 @@ q('✨ Can I just ask a question?', 'Yes. Tap the <b>🔍</b> at the top of the 
       body += '<div class="settings-card">' + NOTIF_TYPES.map(t =>
         '<div class="toggle-row"><div class="t-label">' + t.label + '<small>' + t.sub + '</small></div>' +
         '<label class="switch"><input type="checkbox" aria-label="' + esc(String(t.label).replace(/<[^>]*>/g, '')) + '" ' + (notifPref(t.key) ? 'checked' : '') + ' onchange="setNotifPref(\'' + t.key + '\',this.checked)"><span class="slider"></span></label></div>').join('') + '</div>';
+      body += '<div id="email-pref"></div>';
       body += notifStatusLine();
       openSheet('🔔 Notification settings', body);
+      emailPrefLoad();
+    }
+    // Petfi's own emails (a welcome note and a short weekly summary). The switch lives on the
+    // server (petfi_email_pref_get / _set); it only appears once the server answers.
+    async function emailPrefLoad() {
+      if (!cloud || !cloudUser) return;
+      let on;
+      try {
+        const r = await cloud.rpc('petfi_email_pref_get');
+        const d = Array.isArray(r.data) ? r.data[0] : r.data;
+        if (r.error || !d || typeof d.on !== 'boolean') return;
+        on = d.on;
+      } catch (e) { return; }
+      const el = document.getElementById('email-pref'); if (!el) return;
+      el.innerHTML = '<div class="settings-card" style="margin-top:0.9rem;"><div class="toggle-row"><div class="t-label">📧 Email from Petfi<small>A short weekly summary of what happened on your posts and near you</small></div>' +
+        '<label class="switch"><input type="checkbox" aria-label="📧 Email from Petfi" ' + (on ? 'checked' : '') + ' onchange="emailPrefSet(this)"><span class="slider"></span></label></div></div>';
+    }
+    async function emailPrefSet(box) {
+      const on = box.checked;
+      try { const r = await cloud.rpc('petfi_email_pref_set', { p_on: on, p_lang: langIsEs() ? 'es' : 'en' }); if (r.error) throw r.error; toast(on ? '✓ Turned on' : '✓ Turned off'); }
+      catch (e) { box.checked = !on; toast('⚠️ Couldn\'t save that. Try again in a moment'); }
     }
 
     // ---- Bell helpers. Likes and comments on my posts are kept on this device
@@ -14744,7 +14849,9 @@ q('✨ Can I just ask a question?', 'Yes. Tap the <b>🔍</b> at the top of the 
         '<button class="btn secondary" onclick="closeSheet()">Keep it up for now</button>'), 1200);
     }
     // ---- Share and poster ----
-    function lfShareUrl(r) { return r.tag_code ? tagUrl(r.tag_code) : APP_URL + '?lf=' + Number(r.id); }
+    // A report's link is a public page (go.petfi.pet/l/<id>): a neighbour with no account sees the
+    // photo and the area and can join from there. The pet's QR tag page when its tag is in lost mode.
+    function lfShareUrl(r) { return r.tag_code ? tagUrl(r.tag_code) : goLive ? SHARE_GO + '/l/' + Number(r.id) : APP_URL + '?lf=' + Number(r.id); }
     function lfShareText(r) {
       const place = [r.spot ? r.spot : '', r.area].filter(Boolean).join(', ') || 'my area', day = lfDay(r.seen_at);
       if (r.kind === 'lost') return ('LOST: ' + [r.name || lfCap(lfWhat(r.species)), r.breed].filter(Boolean).join(', ') + ', last seen near ' + place + ' on ' + day + '.' +
@@ -16426,6 +16533,7 @@ q('✨ Can I just ask a question?', 'Yes. Tap the <b>🔍</b> at the top of the 
       syncCloud();
       confetti();
       toast(pendingFinish !== 'org' ? 'Account created — you\'re in 🐾'
+        : orgFree() && appActive() ? '🎉 Account created. Welcome to Petfi!'
         : orgTrialOn() && appActive() ? '🎉 Account created. Your ' + ORG_TRIAL_DAYS + '-day free trial has started. Look around!'
         : 'Account created. One more step: verify your ID.');
       track('account_created', pendingFinish);
@@ -16751,7 +16859,8 @@ q('✨ Can I just ask a question?', 'Yes. Tap the <b>🔍</b> at the top of the 
       }
       openSheet('📬 Check your email',
         '<div style="text-align:center;padding:0.8rem 0;"><div style="font-size:3rem;">📬</div>' +
-        '<p class="sub" style="margin-top:0.6rem;">If <b>' + esc(email) + '</b> has a Petfi account, a password-reset link is on its way. Open it on this device and you\'ll be asked for a new password.</p></div>' +
+        '<p class="sub" style="margin-top:0.6rem;">If <b>' + esc(email) + '</b> has a Petfi account, a password-reset link is on its way. Open it on this device and you\'ll be asked for a new password.</p>' +
+        '<p class="sub" style="font-size:0.82rem;">Nothing after a few minutes? Check your spam folder. If you set a login PIN, you can log in with it instead. Still stuck: write to <a href="mailto:support@petfi.pet?subject=Password%20reset" style="color:var(--brand-text);font-weight:600;">support@petfi.pet</a> from that email address and we will get you back in.</p></div>' +
         '<button class="btn secondary" onclick="closeSheet()">Done</button>');
     }
     // When someone lands here from the reset email, Supabase logs them in
@@ -19384,6 +19493,8 @@ q('✨ Can I just ask a question?', 'Yes. Tap the <b>🔍</b> at the top of the 
     renderResume();
     cloudRestore(); // reconnect to the cloud if a session is still alive
     renderInviteSlot(); // opened from a shared profile / invite link? show who
+    renderWelcomeFeed(); // a few real, public posts for a visitor who has no account yet
+    if (/iPhone|iPad|iPod/i.test(navigator.userAgent || '') && window.navigator.standalone !== true) { const io = document.getElementById('welcome-ios'); if (io) io.style.display = ''; }
     setTimeout(probeGo, 2500); // is the link-preview server answering?
     if (IS_MOBILE && /Android/i.test(navigator.userAgent || '') && !IS_PLAY_APP) { const pl = document.getElementById('welcome-play'); if (pl) pl.style.display = ''; }
 
